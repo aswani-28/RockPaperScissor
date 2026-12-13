@@ -15,6 +15,17 @@
             width:100%;
             height:100vh;
         }
+        .imgres{
+                text-align:center;
+                width:40px;
+                height:40px;
+                border:2px solid rgb(36, 33, 33);
+            border-radius:50%;
+            }
+            .imgres:hover{
+                transform: none;
+                border:2px solid gray;
+            }
         .full{
             width:50%;
             height:60%;
@@ -40,7 +51,7 @@
             background: transparent;
             border:none;
         }
-        img{
+        .imagess button img{
             border:3px solid rgb(36, 33, 33);
             width:100px;
             height:100px;
@@ -67,15 +78,26 @@
         .moves,.result,.scoree{
             color:white;
             font-size:20px;
+            text-align: center;
+            height:30px;
+        }
+        .moves{
+            display:flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            width:300px;
+            height:30px;
         }
         @media screen and (max-width:600px){
             .full{
                 width:100%;
                 height:80%;
             }
+            
             .imagess{
                 width:60%;
-                height:10%;
+                height:20%;
                 display:flex;
                 flex-direction:row;
                 align-items:center;
@@ -99,6 +121,10 @@
                 width:50px;
                 height:50px;
             }
+            .moves{
+                width:230px;
+                height:10px;
+            }
         }
     </style>
 </head>
@@ -107,9 +133,9 @@
     <div class="full">
     
     <div class="imagess">
-    <button onClick="declare('rock')"><img src='./rockk.png'></button>
-    <button onClick="declare('paper')"><img src='./paperr.png'></button>
-    <button onClick=" declare('scissor')"><img src='./scissorr.png'></button>
+    <button onClick="declare('rock')"><img src='./rock.png'></button>
+    <button onClick="declare('paper')"><img src='./paper.png'></button>
+    <button onClick=" declare('scissor')"><img src='./scissor.png'></button>
    
     <button id="resetu" onClick=" display();score.wins=0; score.losses=0;score.ties=0 ;
     localStorage.removeItem('score');update();">ResetSources</button>
@@ -172,7 +198,7 @@
             else{
                 score.ties+=1;
             }
-            document.querySelector('.moves').innerHTML=`your move: <b><i>${par1}</i></b> and computer move:<b><i> ${com}</i>,</b>`;
+            document.querySelector('.moves').innerHTML=`you :  <img  class="imgres" src="./${par1}.png"> and computer :  <img class="imgres" src="./${com}.png">`;
             document.querySelector('.result').innerHTML=`you ${res}`;
             localStorage.setItem("score",JSON.stringify(score));
            update();
